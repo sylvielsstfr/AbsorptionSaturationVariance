@@ -3,6 +3,9 @@
 
 Calculate transmission variance and resolution on PWV due to absorption line variance
 
+Use https://github.com/LSSTDESC/libradtranpy/tree/36-fine-grained-simulation-for-transmission-variance-study
+
+
 [![Template](https://img.shields.io/badge/Template-LINCC%20Frameworks%20Python%20Project%20Template-brightgreen)](https://lincc-ppt.readthedocs.io/en/latest/)
 
 [![PyPI](https://img.shields.io/pypi/v/absorptionsaturationvariance?color=blue&logo=pypi&logoColor=white)](https://pypi.org/project/absorptionsaturationvariance/)
