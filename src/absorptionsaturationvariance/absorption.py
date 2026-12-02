@@ -303,8 +303,11 @@ def scan_windows(
 
     for iw, width in enumerate(widths):
         for ic, center in enumerate(centers):
-            lo = np.searchsorted(wl, center - width / 2.0, side="left")
-            hi = np.searchsorted(wl, center + width / 2.0, side="right")
+            lo_edge, hi_edge = center - width / 2.0, center + width / 2.0
+            if lo_edge < wl[0] or hi_edge > wl[-1]:
+                continue
+            lo = np.searchsorted(wl, lo_edge, side="left")
+            hi = np.searchsorted(wl, hi_edge, side="right")
             if hi - lo < 2:
                 continue
             sl = slice(lo, hi)

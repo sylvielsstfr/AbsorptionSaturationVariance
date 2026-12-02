@@ -130,3 +130,12 @@ def test_scan_windows_outside_grid_is_nan():
     wl = np.linspace(900.0, 1000.0, 1001)
     scan = scan_windows(wl, np.ones_like(wl), np.ones_like(wl), centers=[2000.0], widths=[10.0])
     assert np.all(np.isnan(scan.mean_k))
+
+
+def test_scan_windows_partly_outside_grid_is_nan():
+    wl = np.linspace(900.0, 1000.0, 1001)
+    ones = np.ones_like(wl)
+    scan = scan_windows(wl, ones, ones, centers=[902.0, 950.0, 998.0], widths=[10.0])
+    assert np.isnan(scan.mean_k[0, 0, 0])
+    assert np.isnan(scan.mean_k[0, 2, 0])
+    assert scan.mean_k[0, 1, 0] == pytest.approx(1.0)
