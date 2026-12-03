@@ -59,3 +59,42 @@
 
 HoloSpec2-10mai26.pdf
 
+### **3. `DrawDispersionHologram.ipynb`**
+
+This notebook draws the dispersion relation of the first diffraction order of the hologram: the position x(λ) of the first-order spectrum on the CCD with respect to the zero order, and the dispersion rate dx/dλ, in mm and in pixels.
+
+**Model.** Grating equation for the first order, at normal incidence, with the hologram plane parallel to the CCD plane:
+
+- sin θ = λ / a
+- x(λ) = D · tan θ = (D / a) · λ / √(1 − (λ/a)²)
+- dx/dλ = (D / a) / (1 − (λ/a)²)^(3/2)
+
+with a the groove period (inverse of the groove density) and D the hologram-to-CCD distance.
+
+**What it does.**
+
+1. Defines conversion constants, the telescope (focal length 21.6 m and diameter 1.2 m, hence f/18), the CCD (10 µm pixels, 4096 pixels along one side) and the diffraction-limited FWHM (wavelength × f-number).
+2. Defines `Dispersion(wl, a, D)` (position x) and `Dispersion_Rate(wl, a, D)` (dx/dλ); all arguments are in microns.
+3. Plots x(λ) and dx/dλ over 300–1000 nm, in mm and in pixels, for a = 1/(150 lines/mm) = 6.67 µm and D = 200 mm. A third figure compares the hologram with a Ronchi 150 grating; both use 150 lines/mm, so the two curves are identical.
+4. Section 4 compares the values used in the code with the table of this README (see below).
+
+The figures are saved as PDF and PNG in `figs_01_HologramDispersion/`.
+
+**Not modelled:** the installation tilt of the hologram (about 1°), optical aberrations and the full PSF.
+
+#### Compatibility of the code with the table
+
+| Quantity | README | Code | Status |
+| --- | --- | --- | --- |
+| Focal ratio | f/18 | 21.6 m / 1.2 m = 18 | compatible |
+| Plate scale | 105 µm/arcsec | 104.7 µm/arcsec | compatible (0.3 %) |
+| Groove density / period | ≈ 150 lines/mm, ≈ 6.67 µm | a = 1/150 mm = 6.67 µm | compatible |
+| Hologram-to-CCD distance | 202.3 mm (reference) | 200 mm | 1.1 % lower; scales x and dx/dλ by the same factor |
+| Pixel size | 10 µm | 10 µm | compatible |
+| CCD dimensions | 4096 × 4004 pixels | 4096 pixels along one side (not used further) | compatible |
+| Wavelength range | 345–1050 nm | plots drawn over 300–1000 nm | plots do not cover 1000–1050 nm; the check of section 4 uses 345–1050 nm |
+| Installation tilt | ≈ 1° | not modelled | neglected |
+| Spectral resolution | better than 1 nm at 577 nm | diffraction-limited FWHM ≈ 0.34 nm, pixel ≈ 0.33 nm | compatible (sampling of about 3 pixels per nm) |
+
+Orders of magnitude given by the formulas (a = 6.67 µm, D = 202.3 mm): the first order spans about 1050 pixels (345 nm) to 3230 pixels (1050 nm) from the zero order, so the zero order must lie within the first 870 pixels or so of a 4096-pixel side for the whole range to be recorded. Around 950 nm, dx/dλ ≈ 3.1 pixel/nm, i.e. about 0.32 nm per pixel. These numbers are computed by hand from the formulas; the notebook prints them in section 4.
+

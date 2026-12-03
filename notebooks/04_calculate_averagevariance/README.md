@@ -54,7 +54,7 @@ x(\lambda)=\frac{D}{a}\,\frac{\lambda}{\sqrt{1-(\lambda/a)^2}},\qquad
 \frac{dx}{d\lambda}=\frac{D}{a}\,\frac{1}{\left(1-(\lambda/a)^2\right)^{3/2}},
 $$
 
-with $D$ the disperser–CCD distance and $a$ the grating pitch (the notebook `02_auxtelspectro` currently uses $D=200$ mm, $a=1/150$ mm and 10 µm pixels; the effective line density of holo4_003 is expected to be 360–400 lines/mm, i.e. $a\approx 1/400$ mm. **These numerical values still have to be checked**). A shift $\delta x_0$ corresponds to $\delta\lambda=\delta x_0/(dx/d\lambda)$, and one pixel spans $\Delta\lambda_{\rm pix}=\Delta x_{\rm pix}/(dx/d\lambda)$, of the order of a few tenths of a nm around 950 nm.
+with $D$ the hologram–CCD distance and $a$ the groove period. For the Holo#4-003 hologram the groove density is 150 lines/mm, i.e. $a=1/(150\ \mathrm{lines/mm})\approx 6.67$ µm (see `../02_auxtelspectro/README.md`). The reference hologram–CCD distance is $D=202.3$ mm (the dispersion notebook uses $D=200$ mm, 1.1 % smaller) and the pixel size is 10 µm. A shift $\delta x_0$ corresponds to $\delta\lambda=\delta x_0/(dx/d\lambda)$, and one pixel spans $\Delta\lambda_{\rm pix}=\Delta x_{\rm pix}/(dx/d\lambda)$, about 0.32 nm around 950 nm ($dx/d\lambda\approx 3.1$ pixel/nm).
 
 The wavelength window over which $\langle k\rangle$ and $\mathrm{Var}(k)$ are computed is therefore the physical quantity that links:
 
@@ -98,7 +98,7 @@ where $\sigma_{\ln T}$ is the scatter of $\ln T$ induced by the $\delta x_0$ jit
 ## 5. Open points
 
 - Photon-counting convention: whether $S(\lambda)$ already contains the $1/\lambda$ factor (it matters for the weights, see the LSST discussion in the note).
-- Grating pitch and distance to the CCD of holo4_003 to be used in the dispersion relation (to be checked).
+- Hologram–CCD distance: the dispersion notebook uses 200 mm whereas the reference value is 202.3 mm (a 1.1 % difference on $x$ and $dx/d\lambda$); the value used in a given analysis has to be set explicitly.
 - Choice of the O$_3$ and O$_2$ regions of interest.
 
 ## References
