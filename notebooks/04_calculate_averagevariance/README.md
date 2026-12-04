@@ -3,7 +3,7 @@
 - author : Sylvie Dagoret-Campagne
 - affiliation : IJCLab/IN2P3/CNRS
 - creation date : 2026-12-02
-- status : helper functions in `src/absorptionsaturationvariance/absorption.py` (with tests); H$_2$O notebook `01_PWVAbsorptionAverageVariance.ipynb` written (not run yet); O$_3$, O$_2$ and the zero-order part to do
+- status : helper functions in `src/absorptionsaturationvariance/absorption.py` (with tests); H$_2$O notebooks `01_PWVAbsorptionAverageVariance.ipynb`, `02_PWVBandsAverageVariance.ipynb` (comparison of the 720, 820 and 940 nm bands) and `03_PWVAbsorptionExponent.ipynb` (saturation exponent $\alpha$) written; O$_3$, O$_2$ and the zero-order part to do
 
 This folder contains the study of the **saturation of atmospheric absorption** in the AuxTel spectra and its consequence on the precision of the PWV measurement. The theoretical background is in the working note [`2026-12-01-PWVAbsorption.md`](2026-12-01-PWVAbsorption.md).
 
@@ -80,7 +80,7 @@ where $\sigma_{\ln T}$ is the scatter of $\ln T$ induced by the $\delta x_0$ jit
 
    with $u=\text{airmass}\times\text{PWV}$, PWV being the vertical column.
 
-2. **Instrumental weight $S(\lambda)$**: product of the AuxTel "empty" throughput and the first-order transmission of the disperser, computed in [`../03_AuxtelThroughput/02_ThroughputTimesDisperser.ipynb`](../03_AuxtelThroughput/02_ThroughputTimesDisperser.ipynb) (300–1200 nm, 1 nm step, linear interpolation inside the measured range and extrapolation outside). Optionally multiplied by a stellar SED.
+2. **Instrumental weight $S(\lambda)$**: product of the AuxTel "empty" throughput and the first-order transmission of the disperser, computed in [`../03_AuxtelThroughput/02_ThroughputTimesDisperser.ipynb`](../03_AuxtelThroughput/02_ThroughputTimesDisperser.ipynb) (300–1200 nm, 1 nm step, linear interpolation inside the measured range and extrapolation outside). Optionally multiplied by a stellar SED. In notebooks 01 to 03 the weight is $S=R\times$ the photon-counting factor of the assumed source, with $R$ the product above, chosen with the parameter `SED_MODE`: `'fnu_const'` ($F_\nu$ constant, $S=R/\lambda$, default), `'flambda_const'` ($F_\lambda$ constant, $S=R\,\lambda$) or `'none'` ($S=R$).
 
 ## 3. Objectives and planned work
 
@@ -97,7 +97,7 @@ where $\sigma_{\ln T}$ is the scatter of $\ln T$ induced by the $\delta x_0$ jit
 
 ## 5. Open points
 
-- Photon-counting convention: whether $S(\lambda)$ already contains the $1/\lambda$ factor (it matters for the weights, see the LSST discussion in the note).
+- Photon-counting convention: the notebooks now include the photon-counting factor through `SED_MODE` (default `'fnu_const'`, i.e. $S=R/\lambda$ for a source with constant $F_\nu$, since $N\propto\int F_\nu R\,d\lambda/\lambda$). The choice of the source SED (and so of the factor) still has to be confirmed against the LSST discussion in the note, and its effect on the results quantified by comparing the three modes.
 - Hologram–CCD distance: the dispersion notebook uses 200 mm whereas the reference value is 202.3 mm (a 1.1 % difference on $x$ and $dx/d\lambda$); the value used in a given analysis has to be set explicitly.
 - Choice of the O$_3$ and O$_2$ regions of interest.
 
