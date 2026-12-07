@@ -3,7 +3,7 @@
 - author : Sylvie Dagoret-Campagne
 - affiliation : IJCLab/IN2P3/CNRS
 - creation date : 2026-12-02
-- status : helper functions in `src/absorptionsaturationvariance/absorption.py` (with tests); H$_2$O notebooks `01_PWVAbsorptionAverageVariance.ipynb`, `02_PWVBandsAverageVariance.ipynb` (comparison of the 720, 820 and 940 nm bands) and `03_PWVAbsorptionExponent.ipynb` (saturation exponent $\alpha$) written; O$_3$, O$_2$ and the zero-order part to do
+- status : helper functions in `src/absorptionsaturationvariance/absorption.py` (with tests); H$_2$O notebooks `01_PWVAbsorptionAverageVariance.ipynb`, `02_PWVBandsAverageVariance.ipynb` (comparison of the 720, 820 and 940 nm bands) and `03_PWVAbsorptionExponent.ipynb` (saturation exponent $\alpha$) and `04_PWVBandsAbsorptionExponent.ipynb` (exponent $\alpha$ of the 720, 820 and 940 nm bands, windows and whole band) written; O$_3$, O$_2$ and the zero-order part to do
 
 This folder contains the study of the **saturation of atmospheric absorption** in the AuxTel spectra and its consequence on the precision of the PWV measurement. The theoretical background is in the working note [`2026-12-01-PWVAbsorption.md`](2026-12-01-PWVAbsorption.md).
 
@@ -93,6 +93,7 @@ where $\sigma_{\ln T}$ is the scatter of $\ln T$ induced by the $\delta x_0$ jit
 ## 4. Code organisation
 
 - Reusable functions are in `src/absorptionsaturationvariance/absorption.py` (`column_u`, `absorption_coefficient`, `fit_k_vs_u`, `transmission_weighted_moments`, `scan_windows`), with tests in `tests/absorptionsaturationvariance/test_absorption.py`.
+- The fit of the saturation exponent $\alpha$ ($-\ln T_{\rm eff}=K\,u^{\alpha}$) is in `src/absorptionsaturationvariance/exponent.py` (`fit_power_law`, `alpha_from_extinction`, `alpha_for_bands`); the same function is used in notebook 04 and for the LSST bands in `../06_simul_withLSST` (notebooks 01, 06 and 15); it has the same formula as the local `fit_power_law` of notebook 03, so that the exponents are comparable.
 - Notebooks only drive the computation and the plots, following the conventions of the other notebooks of the package (`NB_TAG`, `DATA_DIR`, `FIG_DIR`, `savefig`).
 
 ## 5. Open points
