@@ -42,7 +42,15 @@ __all__ = [
 ]
 
 # np.trapezoid exists from numpy 2.0, np.trapz is its name before
-_trapezoid = getattr(np, "trapezoid", None) or np.trapz
+try:
+    from numpy import trapezoid as _np_trapezoid
+except ImportError:  # numpy < 2.0
+    from numpy import trapz as _np_trapezoid  # type: ignore[attr-defined,no-redef]  # noqa: NPY201
+
+
+def _trapezoid(y: NDArray, x: NDArray | None = None, axis: int = -1) -> NDArray:
+    """Trapezoidal integral, always returned as an ndarray (0-d for a full reduction)."""
+    return np.asarray(_np_trapezoid(y, x, axis=axis))
 
 
 def column_u(airmass: ArrayLike, pwv: ArrayLike) -> NDArray:

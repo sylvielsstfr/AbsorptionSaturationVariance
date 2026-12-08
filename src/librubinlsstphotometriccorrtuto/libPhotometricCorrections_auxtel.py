@@ -22,7 +22,7 @@ import numpy as np
 try:
     from numpy import trapezoid as _trapezoid
 except ImportError:  # numpy < 2.0
-    from numpy import trapz as _trapezoid
+    from numpy import trapz as _trapezoid  # type: ignore[no-redef,attr-defined]
 
 from rubinsimphot.phot_utils import Bandpass, Sed
 from rubinsimphot.data.data_sets import  get_data_dir

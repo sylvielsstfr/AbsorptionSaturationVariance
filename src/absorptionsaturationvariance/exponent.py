@@ -89,6 +89,11 @@ def alpha_for_bands(df, bands, u_range, min_mmag=1.0, column="d_adu_0{band}_mag"
     min_mmag : float
         Bands whose largest extinction is below this value (in mmag) have no usable PWV signal
         (``u``, ``g``): their entry is ``None``.
+    column : str
+        Format string of the extinction column name, with a ``{band}`` placeholder
+        (default ``"d_adu_0{band}_mag"``).
+    u_column : str
+        Name of the column holding ``u = airmass x PWV`` (mm) (default ``"amxpwv"``).
 
     Returns
     -------
