@@ -59,7 +59,7 @@
 
 HoloSpec2-10mai26.pdf
 
-### **3. `DrawDispersionHologram.ipynb`**
+### **3. `01_DispersionHologram_simple.ipynb`**
 
 This notebook draws the dispersion relation of the first diffraction order of the hologram: the position x(λ) of the first-order spectrum on the CCD with respect to the zero order, and the dispersion rate dx/dλ, in mm and in pixels.
 
@@ -78,7 +78,7 @@ with a the groove period (inverse of the groove density) and D the hologram-to-C
 3. Plots x(λ) and dx/dλ over 300–1000 nm, in mm and in pixels, for a = 1/(150 lines/mm) = 6.67 µm and D = 200 mm. A third figure compares the hologram with a Ronchi 150 grating; both use 150 lines/mm, so the two curves are identical.
 4. Section 4 compares the values used in the code with the table of this README (see below).
 
-The figures are saved as PDF and PNG in `figs_01_HologramDispersion/`.
+The figures are saved as PDF and PNG in `figs_01_HologramDispersion_Simple/`.
 
 **Not modelled:** the installation tilt of the hologram (about 1°), optical aberrations and the full PSF.
 
@@ -97,4 +97,33 @@ The figures are saved as PDF and PNG in `figs_01_HologramDispersion/`.
 | Spectral resolution | better than 1 nm at 577 nm | diffraction-limited FWHM ≈ 0.34 nm, pixel ≈ 0.33 nm | compatible (sampling of about 3 pixels per nm) |
 
 Orders of magnitude given by the formulas (a = 6.67 µm, D = 202.3 mm): the first order spans about 1050 pixels (345 nm) to 3230 pixels (1050 nm) from the zero order, so the zero order must lie within the first 870 pixels or so of a 4096-pixel side for the whole range to be recorded. Around 950 nm, dx/dλ ≈ 3.1 pixel/nm, i.e. about 0.32 nm per pixel. These numbers are computed by hand from the formulas; the notebook prints them in section 4.
+
+### **4. `02_DispersionHologram_Spectractor.ipynb`**
+
+This notebook computes the dispersion relation of the first order of the hologram with the calibration model of [Spectractor](https://github.com/LSSTDESC/Spectractor), without rebinning (`REBIN = 1`, native 10 µm pixels).
+
+**What it does.**
+
+1. Loads the AuxTel configuration file and the `holo4_003` hologram of a local clone of Spectractor, and checks that the pixel size seen by Spectractor is the native one.
+2. Computes the wavelength λ as a function of the distance ΔX (in pixels) from the zero order, and the local dispersion dλ/dX, for one value per pixel between 0 and 4000.
+3. Checks the consistency of the inverse relation (pixel → wavelength → pixel).
+4. Saves the results for notebook 03.
+
+**Outputs.** Figures (PDF and PNG) in `figs_02_HologramDispersion_Spectractor/`; in `data_02_HologramDispersion_Spectractor/`, the table λ(ΔX), dλ/dX (CSV) and the parameters used (JSON: distance D, groove density N(x0) and orientation θ(x0) at the zero order, x0, pixel size, rebinning).
+
+**Caveat.** The position x0 of the zero order is a placeholder (`[2048, 0]`) to be replaced by a value measured on an AuxTel image: the Spectractor calibration depends on it.
+
+### **5. `03_compareDispersionRelation.ipynb`**
+
+This notebook compares the analytical model of notebook 01 with the Spectractor calibration of notebook 02, without rebinning. It only reads the files written by notebook 02 (Spectractor is not needed), so notebook 02 must be run first.
+
+**What it does.**
+
+1. Reads the Spectractor table and parameters, and stops if notebook 02 was not run with `REBIN = 1`.
+2. Inverts λ(ΔX) by interpolation to get x(λ) and dx/dλ (in pixel and pixel/nm) on a 1 nm grid over 345-1050 nm.
+3. Evaluates the analytical model of notebook 01 for three sets of parameters: the values of notebook 01 (D = 200 mm, 150 lines/mm), then the Spectractor distance D, then the Spectractor distance D and groove density N(x0).
+4. Plots x(λ) and dx/dλ with the residuals (model - Spectractor), prints a summary table and the maximum differences.
+
+**Outputs.** Figures (PDF and PNG) in `figs_03_CompareDispersionRelation/`; the full comparison table (CSV) in `data_03_CompareDispersionRelation/`.
+
 
