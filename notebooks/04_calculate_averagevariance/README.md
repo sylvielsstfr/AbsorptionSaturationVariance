@@ -3,7 +3,7 @@
 - author : Sylvie Dagoret-Campagne
 - affiliation : IJCLab/IN2P3/CNRS
 - creation date : 2026-12-02
-- status : helper functions in `src/absorptionsaturationvariance/absorption.py` (with tests); H$_2$O notebooks `01_PWVAbsorptionAverageVariance.ipynb`, `02_PWVBandsAverageVariance.ipynb` (comparison of the 720, 820 and 940 nm bands) and `03_PWVAbsorptionExponent.ipynb` (saturation exponent $\alpha$) and `04_PWVBandsAbsorptionExponent.ipynb` (exponent $\alpha$ of the 720, 820 and 940 nm bands, windows and whole band) written; O$_3$, O$_2$ and the zero-order part to do
+- status : helper functions in `src/absorptionsaturationvariance/absorption.py` (with tests); H$_2$O notebooks `01_PWVAbsorptionAverageVariance.ipynb`, `02_PWVBandsAverageVariance.ipynb` (comparison of the 720, 820 and 940 nm bands) and `03_PWVAbsorptionExponent.ipynb` (saturation exponent $\alpha$) and `04_PWVBandsAbsorptionExponent.ipynb` (exponent $\alpha$ of the 720, 820 and 940 nm bands, windows and whole band) written; `05_OzoneAbsorptionAverageVariance.ipynb` (O$_3$ Chappuis band, same study as notebook 01) written, to be run with libRadtran; O$_2$ and the zero-order part to do
 
 This folder contains the study of the **saturation of atmospheric absorption** in the AuxTel spectra and its consequence on the precision of the PWV measurement. The theoretical background is in the working note [`2026-12-01-PWVAbsorption.md`](2026-12-01-PWVAbsorption.md).
 
@@ -40,7 +40,7 @@ So **$\langle k\rangle_u$ is the sensitivity of $\ln T$ to the column, and $\mat
 | Absorber | Region of interest | Remark |
 |---|---|---|
 | H$_2$O (PWV) | 900–1000 nm | main target; narrow lines, strong saturation expected |
-| O$_3$ | to be chosen (Chappuis band) | broad and smooth band, small $\mathrm{Var}(k)$ expected; useful as a reference case |
+| O$_3$ | Chappuis band, 450–750 nm (`05_OzoneAbsorptionAverageVariance.ipynb`) | broad and smooth band, small $\mathrm{Var}(k)$ expected; useful as a reference case |
 | O$_2$ | to be chosen (e.g. A and B bands) | optional, only if time permits |
 
 ### 1.3 Why the window size matters (second step of the study)
@@ -87,7 +87,7 @@ where $\sigma_{\ln T}$ is the scatter of $\ln T$ induced by the $\delta x_0$ jit
 1. **Build $k(\lambda)$** for H$_2$O (then O$_3$, optionally O$_2$) from the libRadtran profiles, on the fine libRadtran wavelength grid, and put $S(\lambda)$ on the same grid.
 2. **Check the linearity** of $-\ln T_{\rm abs}$ with the column $u$ (a constant $k(\lambda)$ per unit column is assumed; this has to be verified for the chosen libRadtran resolution and absorber). Simulations combine several airmasses and PWV values so that $u$ is sampled over a wide range and different (airmass, PWV) pairs give similar $u$.
 3. **Compute $\langle k\rangle$ and $\mathrm{Var}(k)$** in wavelength windows of several widths $\Delta\lambda$ (from the pixel scale up to ~100 nm), scanning the window centre over the region of interest, both for $u=0$ (weight $S$) and as a function of $u$ (weight $S\,e^{-uk}$). Results are written to a notebook-specific `data_*` directory, with figures in `figs_*`.
-4. **Quantify saturation**: $\langle k\rangle_u$ and $\mathrm{Var}_u(k)$ versus PWV, and the PWV above which the sensitivity $-d\ln T/du$ drops significantly, for each window size.
+4. **Quantify saturation**: $\langle k\rangle_u$ and $\mathrm{Var}_u(k)$ versus PWV, and the PWV above which the sensitivity $-d\ln T/du$ drops significantly, for each window size. The relative importance of the spread of $k$ is shown by the ratio $\sqrt{\mathrm{Var}_0(k)}/\langle k\rangle_0$ versus the window centre for several widths (notebooks 01, 02 and 05): the departure from the Beer–Lambert law is $\tfrac12\,(u\langle k\rangle_0)\times(\sqrt{\mathrm{Var}_0(k)}/\langle k\rangle_0)^2$ at second order in $u$.
 5. **Second step**: use the dispersion relation above to translate the uncertainty on the zero-order position into a wavelength shift per pixel, estimate the resulting transmission scatter for a given SED, and propagate it to an error on PWV.
 
 ## 4. Code organisation
@@ -100,7 +100,7 @@ where $\sigma_{\ln T}$ is the scatter of $\ln T$ induced by the $\delta x_0$ jit
 
 - Photon-counting convention: the notebooks now include the photon-counting factor through `SED_MODE` (default `'fnu_const'`, i.e. $S=R/\lambda$ for a source with constant $F_\nu$, since $N\propto\int F_\nu R\,d\lambda/\lambda$). The choice of the source SED (and so of the factor) still has to be confirmed against the LSST discussion in the note, and its effect on the results quantified by comparing the three modes.
 - Hologram–CCD distance: the dispersion notebook uses 200 mm whereas the reference value is 202.3 mm (a 1.1 % difference on $x$ and $dx/d\lambda$); the value used in a given analysis has to be set explicitly.
-- Choice of the O$_3$ and O$_2$ regions of interest.
+- Choice of the O$_2$ regions of interest. The O$_3$ Chappuis band is treated in notebook 05 (window centres over 450–750 nm, ozone column in DU).
 
 ## References
 
