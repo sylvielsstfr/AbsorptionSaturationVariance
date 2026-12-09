@@ -457,3 +457,29 @@ To estimate the potential impact of stellar colour on the results, we additional
 
 These calculations provide the motivation for the AuxTel PWV measurements and establish the photometric precision requirements against which the performance of the spectroscopic inference method can be assessed.
 
+
+---
+# Notebooks of this folder
+
+Kernel `conda_py313`. Requirements: libRadtran + `libradtranpy`, `rubinsimphot` (throughputs in `rubin_sim_data`), and `librubinlsstphotometriccorrtuto` (`pip install -e .` from the root of the repository). Each notebook writes its own `data_<NB_TAG>/` and `figs_<NB_TAG>/` folders (PDF + PNG for the figures).
+
+| Notebook | Content | Main outputs |
+| --- | --- | --- |
+| `01_PlotFineAbsorptionAndThroughputs.ipynb` | Fine-resolution H$_2$O transmission (libRadtran, ~0.1 nm, airmass 1, PWV = 2 and 10 mm) on the left axis; AuxTel throughput (with its uncertainty) and LSST Y throughput on the right axis. | `fine_absorption_and_throughputs` |
+| `02_PlotTeffAndSensitivityVsU.ipynb` | $-2.5\log_{10}T_{\rm eff}(u)$ and sensitivity $d\Delta m/du$ (mmag/mm) for AuxTel and LSST Y, for the three SEDs $\alpha=+1,0,-1$; AuxTel throughput uncertainty shown as a band; colour effect $\Delta m(\alpha)-\Delta m(0)$. | twin-axis, stacked and colour-effect figures, `*_curves.csv` |
+| `03_PlotCombineFineAbsorptionThruandTeffSensitivity.ipynb` | Combination of the two previous ones: figure 1 (lines + throughputs), figure 2 (extinction, sensitivity and LSST PWV resolution $du/d\Delta m$ in mm/mmag), stacked in two panels or with figure 1 as an inset of figure 2. | `combined_*` figures |
+
+## Conventions (common to the notebooks)
+
+- $u=\mathrm{airmass}\times\mathrm{PWV}$ (mm). The simulations are done at airmass 1, so $u=$ PWV. $T_{\rm eff}$ is computed **directly** from the simulated transmissions $T_{\rm H_2O}(\lambda,u)$ (ratio to the simulation with `pwv=0`, which removes the other absorbers), not from a fit of $k(\lambda)$.
+- Weight: $W=S(\lambda)\,F_\nu/\lambda$ with $F_\nu=(\lambda/\lambda_0)^\alpha$ and $\lambda_0=\int\lambda S\,d\lambda/\int S\,d\lambda$, computed per instrument in its own window.
+- Extinction $\Delta m=\frac{2.5}{\ln 10}[-\ln T_{\rm eff}]$; sensitivity $d\Delta m/du$ obtained by differentiating a monotone (PCHIP) interpolation of $\ln T_{\rm eff}(u)$, with $T_{\rm eff}(0)=1$.
+- Instruments: AuxTel = telescope $\times$ hologram order 1 from Spectractor (`../03_AuxtelThroughput/data_04_ThroughputTimesDisperser_Spectractor/`); LSST Y = `hardware_y.dat` (no atmosphere).
+- Integration windows: **notebook 02** uses 900-1000 nm (AuxTel) and 880-1100 nm (LSST Y); **notebook 03** uses 880-1000 nm (AuxTel, also the shaded band of figure 1) and 900-1100 nm (LSST Y), with libRadtran simulated on 850-1100 nm. The windows are parameters at the top of each notebook; the results of 02 and 03 are therefore not strictly identical.
+- AuxTel throughput uncertainty: in 02 it is propagated by recomputing everything with $S\pm\delta S$ (coherent shift, conservative) and shown as a band. In figure 2 of 03 the band around the curves is the envelope over the SED slopes $\alpha=\pm1$ instead.
+- Required PWV precision for LSST: $\sigma_u=\sigma_m\,[\mathrm{mmag}]\times du/d\Delta m\,[\mathrm{mm/mmag}]$ (the third axis of figure 2 of 03).
+
+## Caches
+
+The libRadtran simulations are slow and are cached as `.npz` in the `data_*` folders (about 3 runs for 01, 27 for 02, and 3 + 27 for 03). A cache is reused if the PWV grid is unchanged; set `REDO_SIM = True` after changing `AIRMASS`, `PWV_PLOT`, `PWVS` or the wavelength range. Changing `NB_TAG` creates new folders and therefore triggers the simulations again.
+
